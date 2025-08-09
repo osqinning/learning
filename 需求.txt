@@ -1,0 +1,53 @@
+你是一个 VS Code 插件开发专家，请用 TypeScript 和 VS Code 官方扩展 API 编写一个插件。
+
+【目标】
+实现一个 VS Code 插件，可以连接 Kyuubi（Apache Kyuubi）提交 SQL 到 Spark，并在 VS Code 内显示查询结果。
+
+【开发环境】
+- 使用 TypeScript
+- 基于 VS Code 扩展 API
+- Node.js ≥ 18
+- 支持通过 HiveServer2 Thrift 协议连接 Kyuubi（可用 thrift + hive-driver npm 包）
+- 在文件类型是sql的文件中,右键可以选择在默认连接提交sql,并等待返回执行结果
+
+【功能需求】
+1. **连接管理**
+   - 需要能在侧边栏管理连接 
+   - 可以增加,删除,编辑,连接,断开
+   - 连接方式通过直接输入jdbc连接以及用户名的方式,不需要输入密码
+   - 支持保存多个连接（保存在插件本地配置中）
+
+2. **SQL 编辑与执行**
+   - 支持选中 SQL 执行或执行当前文件 SQL
+   - 在文件类型是sql的文件中,右键可以选择在默认连接提交sql,并等待返回执行结果
+   - 也可以设置执行快捷键
+   - 命令 `Kyuubi: Run SQL`
+   - 在下方面板显示表格结果（分页，默认每页 50 条）
+   - 显示执行耗时、返回行数
+
+3. **结果显示**
+   - 表格支持滚动、复制、导出 CSV
+   - 错误信息直接在面板中展示
+   - 支持 Spark SQL 数据类型（string、int、decimal、timestamp、array、struct 等）
+
+4. **命令列表**
+   - `Kyuubi: Connect`
+   - `Kyuubi: Run SQL`
+   - `Kyuubi: Disconnect`
+
+【技术约束】
+- 界面渲染用 VS Code Webview
+- 所有连接参数要安全存储（可用 VS Code SecretStorage）
+- 代码必须有详细注释
+- 文件结构清晰：
+  - src/extension.ts（入口）
+  - src/connectionManager.ts（连接管理）
+  - src/queryRunner.ts（执行 SQL）
+  - src/resultView.ts（结果渲染）
+  - package.json（插件声明）
+  - README.md（安装与使用说明）
+
+【交付要求】
+- 给出完整可运行源码
+- 附带一个可直接安装的 .vsix 插件文件
+- 确保插件安装后可直接连接到 Kyuubi 执行 SQL 并显示结果
